@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello AI Workshop</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+    background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+    color: #1f2937;
+  }
+  .card {
+    background: #fff;
+    max-width: 480px;
+    width: 90%;
+    padding: 40px 32px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  h1 { margin: 0 0 12px; font-size: 2rem; color: #1e3a8a; }
+  #message { font-size: 1.1rem; margin: 0 0 24px; min-height: 3em; }
+  button {
+    font: inherit;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #6d28d9;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .1s, background .2s;
+  }
+  button:hover { background: #5b21b6; }
+  button:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Hello AI Workshop</h1>
+    <p id="message">ยินดีต้อนรับสู่เวิร์กช็อปสมมติ ลองทำความรู้จักกับโลกของ AI ไปด้วยกัน</p>
+    <button id="btn" type="button">เริ่มเรียนรู้</button>
+  </main>
+  <script>
+    const messages = [
+      "ยินดีต้อนรับสู่เวิร์กช็อปสมมติ ลองทำความรู้จักกับโลกของ AI ไปด้วยกัน",
+      "ยอดเยี่ยม! ตอนนี้คุณพร้อมเริ่มต้นเวิร์กช็อปจำลองแล้ว",
+      "ข้อความทั้งหมดในหน้านี้เป็นข้อความสมมติเพื่อการสาธิตเท่านั้น"
+    ];
+    let i = 0;
+    const msg = document.getElementById("message");
+    const btn = document.getElementById("btn");
+    btn.addEventListener("click", () => {
+      i = (i + 1) % messages.length;
+      msg.textContent = messages[i];
+      btn.textContent = i === 0 ? "เริ่มเรียนรู้" : "ข้อความถัดไป";
+    });
+  </script>
+</body>
+</html>
